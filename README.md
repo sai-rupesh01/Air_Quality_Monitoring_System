@@ -1,61 +1,74 @@
-# 🌍 Air Quality Monitoring System
+# Air Quality Monitoring System
 
-## 📖 About the Project
-The **Air Quality Monitoring System** is an **Embedded Edge-Computing Project** designed to measure and display real-time **Indoor Air pollution** using an **MQ-135 sensor**. It also measures **Temperature and Humidity** using **DHT11**. This system operates **without internet connectivity** and processes all data locally using an **Arduino Uno**.
+An embedded edge-computing project that measures and displays real-time indoor air quality using an MQ-135 sensor, along with temperature and humidity readings from a DHT11 sensor. Everything runs locally on an Arduino Uno — no internet connection required.
 
+## Features
 
----
+- Fully offline operation, no internet connectivity needed
+- Edge computing for real-time air quality monitoring
+- MQ-135 sensor for detecting air pollutants
+- DHT11 sensor for temperature and humidity measurement
+- 16x2 LCD display (I2C) for real-time data visualization
 
-## 🚀 Features
-- **Fully offline operation** with no need for internet connectivity.
-- **Edge computing** for real-time air quality monitoring.
-- **MQ-135 sensor** for detecting air pollutants.
-- **DHT11 sensor** for temperature and humidity measurement.
-- **16x2 LCD Display (I2C)** for real-time data visualization.
+## How It Works
 
-![My Image](https://github.com/sai-rupesh01/Air_Quality_Monitoring_System/blob/main/air_quality_system_diagram.png)
+```mermaid
+flowchart LR
+    A[MQ-135<br/>Gas Sensor] --> C[Arduino Uno]
+    B[DHT11<br/>Temp/Humidity Sensor] --> C
+    C --> D[16x2 I2C LCD]
+    C --> E[Serial Monitor]
+```
 
+The Arduino reads pollutant levels from the MQ-135 and temperature/humidity from the DHT11, then outputs the combined readings to the LCD display and over Serial.
 
-## 🔧 Components Used
-- **Microcontroller**: Arduino Uno
-- **Sensors**:
-  - **MQ-135** (Air Quality Sensor)
-  - **DHT11/DHT22** (Temperature & Humidity Sensor)
-- **Display**: 16x2 LCD with I2C module
-- **Power Supply**: 9V Battery or Adapter
+![Air quality system diagram](images/air_quality_system_diagram.png)
 
----
+## Components Used
 
-## 🛠️ Setup Instructions
-1. **Connect the sensors** to the Arduino Uno according to the circuit diagram.
-2. **Upload the firmware** using Arduino IDE.
-3. **Install necessary libraries**:
+| Component | Details |
+|---|---|
+| Microcontroller | Arduino Uno |
+| Gas sensor | MQ-135 (Air Quality Sensor) |
+| Temperature & humidity sensor | DHT11/DHT22 |
+| Display | 16x2 LCD with I2C module |
+| Power supply | 9V battery or adapter |
+
+## Setup Instructions
+
+1. Connect the sensors to the Arduino Uno according to the circuit diagram.
+2. Upload the firmware (`firmware/air_quality_system_code.cpp`) using the Arduino IDE.
+3. Install the necessary libraries:
    ```bash
    Install DHT, MQ135, LiquidCrystal_I2C libraries
    ```
-4. **Assemble the components** into an enclosure for deployment.
-5. **View real-time air quality, temperature, and humidity readings** on the LCD display.
+4. Assemble the components into an enclosure for deployment.
+5. View real-time air quality, temperature, and humidity readings on the LCD display.
 
----
+## Data Visualization
 
-## 📡 Data Visualization
-- **LCD Display (I2C)** for instant data output.
+The LCD display (I2C) provides instant data output.
 
----
+## Usage
 
-## 📌 Usage
-- **Indoor Air Quality Monitoring** 🏡
-- **Smart Homes & Workspaces** 🏠
-- **Industrial Air Pollution Monitoring** 🏭
-- **Classrooms & Public Spaces** 🏫
+- Indoor air quality monitoring
+- Smart homes and workspaces
+- Industrial air pollution monitoring
+- Classrooms and public spaces
 
----
+## Future Enhancements
 
+- Battery/solar-powered air quality station
+- Additional gas sensors for wider pollutant detection
+- Data logging with SD card for long-term analysis
 
-## 🏗️ Future Enhancements
-- **Battery/Solar-powered Air Quality Station** ☀️🔋
-- **Additional gas sensors for wider pollutant detection** 🏭
-- **Data logging with SD card for long-term analysis** 📊
+## Repository Structure
 
----
-
+```text
+Air_Quality_Monitoring_System/
+├── firmware/
+│   └── air_quality_system_code.cpp
+├── images/
+│   └── air_quality_system_diagram.png
+└── README.md
+```

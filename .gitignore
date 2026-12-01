@@ -1,0 +1,13 @@
+# Arduino build artifacts
+*.hex
+*.elf
+*.bin
+build/
+.pio/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor
+.vscode/
